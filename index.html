@@ -1,52 +1,170 @@
-<!doctype html><html lang="ru"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
-<title>Ваши впечатления</title>
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Карточка</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:var(--paper,#f7f4e9);color:var(--ink,#283bc0);font:16px/1.38 system-ui,sans-serif}main{width:min(92%,485px);margin:0 auto;padding:clamp(20px,6vh,70px) 0 50px}header{display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:14px;font-weight:600;padding-bottom:20px;border-bottom:1px solid currentColor}#name{overflow-wrap:anywhere}svg{width:45px;flex-shrink:0}h1{font-size:clamp(42px,11.6vw,65px);letter-spacing:-.06em;line-height:1.03;margin:30px 0 20px}p{margin:12px 0 20px;letter-spacing:-.014em}button,a{border:1.5px solid var(--ink,#283bc0);font:600 16px system-ui;display:flex;align-items:center;justify-content:space-between;gap:12px;color:inherit;text-decoration:none;padding:16px 18px;border-radius:14px;width:100%;margin:9px 0;background:transparent;cursor:pointer}button:disabled{opacity:.46;cursor:default}.solid,a:first-child{background:var(--ink,#283bc0);color:var(--paper,#f7f4e9)}textarea{font:16px/1.4 system-ui;color:#171923;border:0;border-radius:14px;display:block;width:100%;padding:13px 14px;margin:7px 0 16px;resize:vertical;min-height:72px}label{display:block;font-size:15px;font-weight:600}summary{cursor:pointer;font-weight:650;letter-spacing:-.025em;font-size:20px;padding:12px 0}details{margin-top:24px;border-top:1px solid currentColor;padding-top:7px}small,#status{font-size:14px;display:block;line-height:1.45}#status{margin-bottom:12px;font-weight:600}#badge{font-variant-numeric:tabular-nums;margin-top:36px;opacity:.8}#draft{min-height:110px}button:focus-visible,a:focus-visible,summary:focus-visible,textarea:focus{outline:3px solid #cb8342;outline-offset:2px}[hidden]{display:none!important}
-</style></head><body>
+:root{--bg:#f6f3eb;--ink:#222320;--on:#fffdf6;--line:color-mix(in srgb,var(--ink) 15%,transparent);--sub:color-mix(in srgb,var(--ink) 74%,var(--bg));--light:color-mix(in srgb,var(--ink) 6%,var(--bg));font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink)}
+[data-theme="1"]{--bg:#48332d;--ink:#fcf0e4;--on:#35251f}
+[data-theme="2"]{--bg:#d6e2ec;--ink:#193149;--on:#f0f6ff}
+[data-theme="3"]{--bg:#ccd8cb;--ink:#1d382f;--on:#f2f8ed}
+[data-theme="4"]{--bg:#202225;--ink:#f1efe7;--on:#17191c}
+*{box-sizing:border-box}body,h1,h2,p{margin:0}body{min-height:100svh;display:grid;place-items:center}
+main{width:min(100vw,498px);padding:clamp(26px,6vh,60px) clamp(20px,6vw,36px)}
+header,.pair,.row,.action{display:flex;align-items:center;gap:14px}header,.pair{justify-content:space-between}
+svg{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+header svg{width:40px;height:40px}small,.hint,label{font-size:14px;color:var(--sub)}#badge{font-weight:500;font-size:13px;padding:6px 12px;border:1px solid var(--line);border-radius:24px}
+h1{font-size:clamp(36px,9vw,46px);font-weight:600;letter-spacing:-.055em;line-height:1.06;margin:clamp(26px,5vh,58px) 0 26px}
+h1,h2,p,span,b,a{overflow-wrap:anywhere}button,a,textarea{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+button,a{background:none;border:0;cursor:pointer;padding:0;text-align:left;text-decoration:none}
+.row,.action{width:100%;min-height:clamp(62px,9vh,80px);font-size:18px;letter-spacing:-.025em;font-weight:500;padding:0 6px;border-bottom:1px solid var(--line)}
+.row svg:last-child{margin-left:auto;width:20px}
+.primary,.action{justify-content:center;border:0;color:var(--on);background:var(--ink);border-radius:19px}
+.primary{margin-bottom:12px;padding:0 20px;justify-content:start;font-size:20px;min-height:80px}
+.row:active,.action:active,button:active{opacity:.66}
+footer{margin-top:26px;line-height:1.5}#web{display:block;text-decoration:underline;text-underline-offset:4px;margin-top:16px}
+dialog{border:0;padding:26px;background:var(--bg);color:var(--ink);width:min(94vw,446px);max-height:92dvh;border-radius:28px}
+dialog::backdrop{background:#0c10145c;backdrop-filter:blur(4px)}body:has(dialog[open]){overflow:hidden}
+h2{font-weight:600;font-size:26px;line-height:1.14;letter-spacing:-.045em}
+#close{background:var(--light);width:44px;height:44px;flex:none;border-radius:50%;display:grid;place-items:center}
+dialog p{margin:18px 0}.pair.line{padding:14px 0;border-bottom:1px solid var(--line)}.line b{text-align:right;white-space:nowrap}
+.action{min-height:54px;font-size:16px;margin-top:14px;font-weight:600}
+textarea{border:1px solid var(--line);background:var(--light);display:block;width:100%;padding:12px;resize:vertical;border-radius:14px;margin:6px 0 14px}
+label{display:block;margin:12px 0 6px}#copyState{display:block;margin-top:10px}
+.action.alt{background:var(--light);color:var(--ink)}
+.choices{display:flex;gap:8px}.choices button{flex:1;text-align:center;border:1px solid var(--line);border-radius:14px;padding:12px 0}.choices [aria-pressed=true]{background:var(--ink);color:var(--on)}
+[hidden]{display:none!important}
+@media(max-width:550px){dialog{margin:auto auto 0;width:100%;max-width:100%;border-radius:26px 26px 0 0;padding:22px 22px calc(24px + env(safe-area-inset-bottom))}}
+</style>
+</head>
+<body>
 <main>
-<header><span id="name">Metkaweb</span><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" transform="rotate(-14 24 24)"><circle cx="24" cy="24" r="22"/><path d="M17 15v5m14-5v5M13 28q11 17 22 0"/></g></svg></header>
-<h1 id="heading">Как вам<br>у нас?</h1><p id="hint">Расскажите о своём визите. Вы сами решаете, что написать и где поделиться.</p>
-<nav id="links" aria-label="Выбор площадки"></nav>
-<details id="help"><summary>Помочь с отзывом?</summary>
-<p>Ответьте своими словами хотя бы на один вопрос. Мы соберём ваши ответы в черновик на этом устройстве.</p>
-<label>За чем вы обратились?<textarea rows="2" maxlength="420" id="what" placeholder="Что заказывали или какой услугой воспользовались?"></textarea></label>
-<label>Что запомнилось?<textarea rows="2" maxlength="600" id="how" placeholder="Что понравилось или что стоило бы изменить?"></textarea></label>
-<button id="make" class="solid" disabled>Собрать черновик <span>↓</span></button>
-<section id="result" hidden><label>Ваш отзыв<textarea id="draft" rows="4"></textarea></label><button id="copy">Скопировать текст <span>↗</span></button><div id="status" role="status"></div><small id="after">Выберите площадку и вставьте текст в форму. Оценку и публикацию подтверждаете вы.</small><nav id="next"></nav></section>
-</details>
-<small id="badge"></small></main>
+<header><svg viewBox="0 0 40 40" aria-hidden="true" stroke-width="2.2"><g transform="rotate(12 20 20)"><rect x="4" y="6" width="17" height="30" rx="3.5"/><path d="M10 32h5M26 11q4 4 0 8M30 7q8 8 0 16M34 3q12 12 0 24"/></g></svg><span id="badge" hidden></span></header>
+<h1 id="heading">Карточка</h1>
+<div id="options"></div>
+<footer><p class="hint" id="hint" role="status">Загружаем…</p><a id="web" hidden>Сайт компании ↗</a></footer>
+</main>
+<dialog id="sheet" aria-labelledby="topic"><div class="pair"><h2 id="topic"></h2><button id="close" aria-label="Закрыть" autofocus><svg viewBox="0 0 24 24"><path d="M6 6l12 12M6 18L18 6"/></svg></button></div>
+<div id="detail"></div>
+<section id="review" hidden>
+<p class="hint">Можно написать отзыв своими словами и скопировать его для публикации.</p>
+<label for="what">Что вы заказали или попробовали?</label><textarea rows="2" id="what" maxlength="400"></textarea>
+<label for="how">Что запомнилось? Что можно улучшить?</label><textarea rows="2" id="how" maxlength="800"></textarea>
+<button class="action" id="make">Собрать черновик</button>
+<div id="result" hidden><label for="draft">Ваш отзыв</label><textarea rows="4" id="draft" maxlength="1500"></textarea><button class="action" id="copy">Скопировать</button></div>
+<small role="status" id="copyState"></small>
+<div id="maps"></div>
+</section>
+</dialog>
 <script>
-const el=id=>document.getElementById(id), card=location.hash.slice(1);
-const palettes=[['#f7f4e9','#283bc0'],['#57152b','#ffddd7'],['#caddf9','#101f36'],['#d7e3b8','#182d21'],['#1d1d1e','#f6f4ef']];
-const ids=["hxg4w6e", "6pjhq8t", "5jy2783", "y3geuq9", "8j5zxp8"];
-function paint(cfg) {
- const {title='',ya='',gis='',web='',theme=0}=cfg;
- const [bg,ink]=palettes[theme]||palettes[0]; document.body.style.setProperty('--ink',ink);document.body.style.setProperty('--paper',bg);
- if(title)el('name').textContent=title;
- for(const [key,label,href] of [['ya','Яндекс Карты',ya],['gis','2ГИС',gis],['web','Сайт компании',web]]){
- if(!href)continue;
- let u;try{u=new URL(href)}catch{continue}
- if(u.protocol!=='https:'||u.username||u.password)continue;
- if(key==='ya'&&!/(^|\.)yandex\.(ru|com)$|^ya\.ru$/.test(u.hostname))continue;
- if(key==='gis'&&!/(^|\.)2gis\.(ru|com)$/.test(u.hostname))continue;
- const a=document.createElement('a');a.textContent=label;const arrow=document.createElement('span');arrow.textContent='↗';a.append(arrow);a.href=u.href;a.rel='noreferrer noopener';el('links').append(a);
- if(key!=='web')el('next').append(a.cloneNode(true))
+'use strict';
+const ids=['hxg4w6e','6pjhq8t','5jy2783','y3geuq9','8j5zxp8'];
+const card=location.hash.slice(1);
+const $=id=>document.getElementById(id), sheet=$('sheet'), detail=$('detail');
+const hosts={pay:['pay.tbank.ru','securepay.tinkoff.ru','pay.tinkoff.ru'],tips:['cloudtips.ru','netmonet.co','tips.tbank.ru'],ya:['yandex.ru','yandex.com','ya.ru'],gis:['2gis.ru','2gis.com']};
+function safe(k,raw){
+ try{
+  if(typeof raw!=='string'||!/^https:\/\/[^/]/i.test(raw)||/[\s\\\u0000-\u001f]/.test(raw)||raw.split('/')[2].includes('@'))return '';
+  const u=new URL(raw);
+  if(u.protocol!=='https:'||u.username||u.password||u.port)return '';
+  const ok=!hosts[k]||hosts[k].some(h=>u.hostname===h||(['ya','gis'].includes(k)&&h!=='ya.ru'&&u.hostname.endsWith('.'+h)));
+  if(!ok||(['pay','tips'].includes(k)&&u.pathname==='/'))return '';
+  return u.href
+ }catch{return ''}
+}
+const actions={
+ pay:['Оплатить заказ','M5 5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM3 10h18M7 15h3'],
+ menu:['Меню','M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14'],
+ tips:['Оставить чаевые','M12 20S2 14 2 8.7C2 3.3 8 2 12 7c4-5 10-3.7 10 1.7C22 14 12 20 12 20Z'],
+ review:['Оставить отзыв','M3 6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-8l-6 3v-3a2 2 0 0 1-1-2ZM8 9h8M8 13h5'],
+ bonus:['Бонусная карта','M3 8h18v4H3zM5 12v8h14v-8M12 8v12M12 8C1 8 6-3 12 8c6-11 11 0 0 0Z']
+};
+function add(root,tag,txt,cls=''){
+ const n=document.createElement(tag);n.textContent=txt;n.className=cls;root.append(n);return n
+}
+function link(root,label,url){
+ const a=add(root,'a',label,'action');a.href=url;a.rel='noreferrer noopener';return a
+}
+function line(label,value){
+ const row=add(detail,'div','','pair line');add(row,'span',label);return add(row,'b',value)
+}
+function msg(s){add(detail,'p',s,'hint')}
+function openAction(k,d,demo){
+ $('topic').textContent=actions[k][0];detail.replaceChildren();$('review').hidden=k!=='review';
+ if(k==='review'){
+  if(demo)msg('Деморежим. Площадки для публикации ещё не подключены.');
+ }else if(!demo){
+  line('Получатель',k==='pay'?d.seller:d.title);
+  msg('Проверьте получателя и сумму на сайте '+new URL(d[k]).hostname+' перед подтверждением.');
+  link(detail,k==='pay'?'Перейти к оплате картой ↗':'Перейти к чаевым ↗',d[k])
+ }else if(k==='pay'){
+  msg('Деморежим · пример заказа');
+  line('Капучино','290 ₽');line('Круассан','190 ₽');line('Итого','480 ₽');
+  msg('После подключения здесь появится переход на страницу банка. Сейчас оплатить нельзя, деньги не спишутся.')
+ }else if(k==='menu'){
+  msg('Пример меню');line('Эспрессо','160 ₽');line('Капучино','290 ₽');line('Круассан','190 ₽');line('Сырники','420 ₽')
+ }else if(k==='tips'){
+  msg('Пример расчёта на заказ 480 ₽. Перевод отключён.');
+  const buttons=add(detail,'div','','choices'),total=line('Чаевые','48 ₽');
+  for(const n of [5,10,15,20]){
+   const b=add(buttons,'button',n+' %');b.setAttribute('aria-pressed',n===10);
+   b.onclick=()=>{for(const x of buttons.children)x.setAttribute('aria-pressed',x===b);total.textContent=(480*n/100)+' ₽'}
+  }
+ }else{
+  msg('Пример программы лояльности');line('Баланс','120 баллов');line('Начисление','5 %');line('За заказ на 480 ₽','24 балла');msg('После подключения здесь откроется бонусная карта заведения.')
  }
- if(!el('next').children.length)el('after').textContent='Скопированный текст можно вставить в форму отзыва вручную.';
- if(!el('links').children.length){el('name').textContent='Пробная карточка';el('hint').textContent='Метка работает. Площадки для отзывов пока не подключены. Можно попробовать собрать черновик без публикации.';el('help').open=true}
- if(card)el('badge').textContent='Код метки · '+card;
+ sheet.showModal();sheet.scrollTop=0
 }
-function fail(msg){el('heading').textContent='Метка';el('hint').textContent=msg;el('help').hidden=true}
+function paint(cfg){
+ const d={title:String(cfg.title||'').trim(),seller:String(cfg.seller||'').trim()};
+ const keys=['pay','tips','menu','bonus','web','ya','gis'];
+ const demo=!keys.some(k=>cfg[k])&&!d.title&&!d.seller;
+ for(const k of keys)d[k]=safe(k,cfg[k]);
+ if(!d.seller||!d.title)d.pay='';
+ if(!d.title)d.tips='';
+ d.review=d.ya||d.gis;
+ document.documentElement.dataset.theme=String(ids.indexOf(card));
+ $('heading').textContent=d.title||'Для гостей';document.title=$('heading').textContent;
+ if(demo){$('badge').hidden=false;$('badge').textContent='Деморежим'}
+ for(const [key,[label,path]] of Object.entries(actions)){
+  if(!demo&&!d[key])continue;
+  const external=!demo&&['menu','bonus'].includes(key);
+  const el=add($('options'),external?'a':'button','','row'+(key==='pay'?' primary':''));
+  const svg=p=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+p+'"/></svg>';
+  el.innerHTML=svg(path)+'<span>'+label+'</span>'+svg(external?'M5 19 19 5M6 5h13v13':'M9 5l7 7-7 7');
+  el.id=key+'Btn';
+  if(external){el.href=d[key];el.rel='noreferrer noopener'}else el.onclick=()=>openAction(key,d,demo)
+ }
+ if(d.web){$('web').href=d.web;$('web').hidden=false}
+ if(d.ya)link($('maps'),'Яндекс Карты ↗',d.ya).classList.add('alt');
+ if(d.gis)link($('maps'),'2ГИС ↗',d.gis).classList.add('alt');
+ $('hint').textContent=demo?'Можно попробовать все пять функций. Платежи и переводы отключены.':(!$('options').childElementCount&&!d.web?'Карточка пока не настроена.':'')
+}
+$('close').onclick=()=>sheet.close();
+sheet.onclick=e=>{if(e.target===sheet&&e.clientY<sheet.getBoundingClientRect().top)sheet.close()};
+const fields=[$('what'),$('how')];
+fields.forEach(f=>f.oninput=()=>{$('result').hidden=true;$('copyState').textContent=''});
+$('make').onclick=()=>{
+ const text=fields.map(f=>f.value.trim()).filter(Boolean).map(x=>/[.?!…]$/.test(x)?x:x+'.').join(' ');
+ $('copyState').textContent=text?'':'Заполните хотя бы одно поле.';
+ if(text){$('draft').value=text;$('result').hidden=false;$('copy').scrollIntoView({block:'nearest'})}
+};
+$('draft').oninput=()=>$('copyState').textContent='';
+$('copy').onclick=async()=>{
+ const t=$('draft');if(!t.value.trim())return;
+ try{await navigator.clipboard.writeText(t.value);$('copyState').textContent='Скопировано. Вставьте текст в форму отзыва.'}
+ catch{t.focus();t.select();$('copyState').textContent='Выделили текст. Нажмите «Копировать».'}
+};
 async function init(){
- if(!card){el('name').textContent='Metkaweb';el('hint').textContent='Приложите телефон к метке или отсканируйте QR-код карточки, чтобы перейти к нужной компании.';el('after').textContent='Черновик можно скопировать и вставить в форму отзыва.';return}
- if(!ids.includes(card))return fail('Не удалось распознать карточку. Отсканируйте код ещё раз.');
- try{const r=await fetch('./cards/'+card+'.json',{cache:'no-store'});if(!r.ok)throw Error();paint(await r.json())}catch{fail('Не удалось загрузить настройки метки. Обновите страницу или попробуйте позже.')}
+ if(!card){$('heading').textContent='Metkaweb';$('hint').textContent='Приложите телефон к метке или отсканируйте QR-код.';return}
+ if(!ids.includes(card)){$('hint').textContent='Не удалось распознать метку. Повторите сканирование.';return}
+ try{
+  const r=await fetch('./cards/'+card+'.json',{cache:'no-store'});if(!r.ok)throw Error();paint(await r.json())
+ }catch{$('hint').textContent='Не удалось загрузить карточку. Обновите страницу.'}
 }
-window.onhashchange=()=>location.reload();
-const fields=[el('what'),el('how')];fields.forEach(f=>f.oninput=()=>{el('make').disabled=!fields.some(x=>x.value.trim());el('status').textContent='';});
-el('make').onclick=()=>{el('draft').value=fields.map(f=>f.value.trim()).filter(Boolean).map(s=>/[.!?…]$/.test(s)?s:s+'.').join(' ');el('result').hidden=false;el('result').scrollIntoView({block:'nearest'});el('status').textContent=''};
-el('copy').onclick=async()=>{const d=el('draft');if(!d.value.trim())return;try{await navigator.clipboard.writeText(d.value);el('status').textContent='Текст скопирован.'}catch{d.focus();d.select();el('status').textContent='Выделили отзыв. Нажмите «Копировать».'}};
-el('draft').oninput=()=>el('status').textContent='';
-init()
+window.onhashchange=()=>location.reload();init();
 </script></body></html>
