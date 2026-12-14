@@ -1,0 +1,52 @@
+<!doctype html><html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>Ваши впечатления</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:var(--paper,#f7f4e9);color:var(--ink,#283bc0);font:16px/1.38 system-ui,sans-serif}main{width:min(92%,485px);margin:0 auto;padding:clamp(20px,6vh,70px) 0 50px}header{display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:14px;font-weight:600;padding-bottom:20px;border-bottom:1px solid currentColor}#name{overflow-wrap:anywhere}svg{width:45px;flex-shrink:0}h1{font-size:clamp(42px,11.6vw,65px);letter-spacing:-.06em;line-height:1.03;margin:30px 0 20px}p{margin:12px 0 20px;letter-spacing:-.014em}button,a{border:1.5px solid var(--ink,#283bc0);font:600 16px system-ui;display:flex;align-items:center;justify-content:space-between;gap:12px;color:inherit;text-decoration:none;padding:16px 18px;border-radius:14px;width:100%;margin:9px 0;background:transparent;cursor:pointer}button:disabled{opacity:.46;cursor:default}.solid,a:first-child{background:var(--ink,#283bc0);color:var(--paper,#f7f4e9)}textarea{font:16px/1.4 system-ui;color:#171923;border:0;border-radius:14px;display:block;width:100%;padding:13px 14px;margin:7px 0 16px;resize:vertical;min-height:72px}label{display:block;font-size:15px;font-weight:600}summary{cursor:pointer;font-weight:650;letter-spacing:-.025em;font-size:20px;padding:12px 0}details{margin-top:24px;border-top:1px solid currentColor;padding-top:7px}small,#status{font-size:14px;display:block;line-height:1.45}#status{margin-bottom:12px;font-weight:600}#badge{font-variant-numeric:tabular-nums;margin-top:36px;opacity:.8}#draft{min-height:110px}button:focus-visible,a:focus-visible,summary:focus-visible,textarea:focus{outline:3px solid #cb8342;outline-offset:2px}[hidden]{display:none!important}
+</style></head><body>
+<main>
+<header><span id="name">Metkaweb</span><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" transform="rotate(-14 24 24)"><circle cx="24" cy="24" r="22"/><path d="M17 15v5m14-5v5M13 28q11 17 22 0"/></g></svg></header>
+<h1 id="heading">Как вам<br>у нас?</h1><p id="hint">Расскажите о своём визите. Вы сами решаете, что написать и где поделиться.</p>
+<nav id="links" aria-label="Выбор площадки"></nav>
+<details id="help"><summary>Помочь с отзывом?</summary>
+<p>Ответьте своими словами хотя бы на один вопрос. Мы соберём ваши ответы в черновик на этом устройстве.</p>
+<label>За чем вы обратились?<textarea rows="2" maxlength="420" id="what" placeholder="Что заказывали или какой услугой воспользовались?"></textarea></label>
+<label>Что запомнилось?<textarea rows="2" maxlength="600" id="how" placeholder="Что понравилось или что стоило бы изменить?"></textarea></label>
+<button id="make" class="solid" disabled>Собрать черновик <span>↓</span></button>
+<section id="result" hidden><label>Ваш отзыв<textarea id="draft" rows="4"></textarea></label><button id="copy">Скопировать текст <span>↗</span></button><div id="status" role="status"></div><small id="after">Выберите площадку и вставьте текст в форму. Оценку и публикацию подтверждаете вы.</small><nav id="next"></nav></section>
+</details>
+<small id="badge"></small></main>
+<script>
+const el=id=>document.getElementById(id), card=location.hash.slice(1);
+const palettes=[['#f7f4e9','#283bc0'],['#57152b','#ffddd7'],['#caddf9','#101f36'],['#d7e3b8','#182d21'],['#1d1d1e','#f6f4ef']];
+const ids=["hxg4w6e", "6pjhq8t", "5jy2783", "y3geuq9", "8j5zxp8"];
+function paint(cfg) {
+ const {title='',ya='',gis='',web='',theme=0}=cfg;
+ const [bg,ink]=palettes[theme]||palettes[0]; document.body.style.setProperty('--ink',ink);document.body.style.setProperty('--paper',bg);
+ if(title)el('name').textContent=title;
+ for(const [key,label,href] of [['ya','Яндекс Карты',ya],['gis','2ГИС',gis],['web','Сайт компании',web]]){
+ if(!href)continue;
+ let u;try{u=new URL(href)}catch{continue}
+ if(u.protocol!=='https:'||u.username||u.password)continue;
+ if(key==='ya'&&!/(^|\.)yandex\.(ru|com)$|^ya\.ru$/.test(u.hostname))continue;
+ if(key==='gis'&&!/(^|\.)2gis\.(ru|com)$/.test(u.hostname))continue;
+ const a=document.createElement('a');a.textContent=label;const arrow=document.createElement('span');arrow.textContent='↗';a.append(arrow);a.href=u.href;a.rel='noreferrer noopener';el('links').append(a);
+ if(key!=='web')el('next').append(a.cloneNode(true))
+ }
+ if(!el('next').children.length)el('after').textContent='Скопированный текст можно вставить в форму отзыва вручную.';
+ if(!el('links').children.length){el('name').textContent='Пробная карточка';el('hint').textContent='Метка работает. Площадки для отзывов пока не подключены. Можно попробовать собрать черновик без публикации.';el('help').open=true}
+ if(card)el('badge').textContent='Код метки · '+card;
+}
+function fail(msg){el('heading').textContent='Метка';el('hint').textContent=msg;el('help').hidden=true}
+async function init(){
+ if(!card){el('name').textContent='Metkaweb';el('hint').textContent='Приложите телефон к метке или отсканируйте QR-код карточки, чтобы перейти к нужной компании.';el('after').textContent='Черновик можно скопировать и вставить в форму отзыва.';return}
+ if(!ids.includes(card))return fail('Не удалось распознать карточку. Отсканируйте код ещё раз.');
+ try{const r=await fetch('./cards/'+card+'.json',{cache:'no-store'});if(!r.ok)throw Error();paint(await r.json())}catch{fail('Не удалось загрузить настройки метки. Обновите страницу или попробуйте позже.')}
+}
+window.onhashchange=()=>location.reload();
+const fields=[el('what'),el('how')];fields.forEach(f=>f.oninput=()=>{el('make').disabled=!fields.some(x=>x.value.trim());el('status').textContent='';});
+el('make').onclick=()=>{el('draft').value=fields.map(f=>f.value.trim()).filter(Boolean).map(s=>/[.!?…]$/.test(s)?s:s+'.').join(' ');el('result').hidden=false;el('result').scrollIntoView({block:'nearest'});el('status').textContent=''};
+el('copy').onclick=async()=>{const d=el('draft');if(!d.value.trim())return;try{await navigator.clipboard.writeText(d.value);el('status').textContent='Текст скопирован.'}catch{d.focus();d.select();el('status').textContent='Выделили отзыв. Нажмите «Копировать».'}};
+el('draft').oninput=()=>el('status').textContent='';
+init()
+</script></body></html>
