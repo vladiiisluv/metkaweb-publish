@@ -9,10 +9,18 @@
 <title>Карточка</title>
 <style>
 :root{--bg:#f6f3eb;--ink:#222320;--on:#fffdf6;--line:color-mix(in srgb,var(--ink) 15%,transparent);--sub:color-mix(in srgb,var(--ink) 74%,var(--bg));--light:color-mix(in srgb,var(--ink) 6%,var(--bg));font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink)}
-[data-theme="1"]{--bg:#48332d;--ink:#fcf0e4;--on:#35251f}
-[data-theme="2"]{--bg:#d6e2ec;--ink:#193149;--on:#f0f6ff}
-[data-theme="3"]{--bg:#ccd8cb;--ink:#1d382f;--on:#f2f8ed}
-[data-theme="4"]{--bg:#202225;--ink:#f1efe7;--on:#17191c}
+[data-theme="0"]{--bg:#f4f2ec;--ink:#141d35;--on:#f4f2ec;--flare:#628ffe;--glow:#ffb18f}
+[data-theme="1"]{--bg:#f9efea;--ink:#3a171d;--on:#f9efea;--flare:#de485e;--glow:#ffb18a}
+[data-theme="2"]{--bg:#eff2f7;--ink:#231f3b;--on:#eff2f7;--flare:#7676eb;--glow:#e893b2}
+[data-theme="3"]{--bg:#f4f5eb;--ink:#17302e;--on:#f4f5eb;--flare:#358883;--glow:#c8dd75}
+[data-theme="4"]{--bg:#eeedea;--ink:#141618;--on:#eeedea;--flare:#73778a;--glow:#f7c480}
+[data-theme] body{background:radial-gradient(ellipse 100% 95% at 96% -64%,var(--glow) 55%,var(--flare) 66%,transparent 66.3%),radial-gradient(ellipse 95% 64% at 96% -40%,var(--flare),transparent 97%)}
+[data-theme] #badge{background:var(--bg)}
+#amount{box-sizing:border-box;width:100%;display:block;padding:14px;border-radius:16px;background:var(--light);border:1px solid var(--line);color:inherit;line-height:1.2;font-family:inherit;font-size:28px;font-weight:600}
+#amount::placeholder{color:var(--sub);opacity:.65}
+.choices.modes{gap:5px}.modes button{font-size:14px;padding:10px 2px;font-weight:500;min-height:46px}
+#total{font-size:22px;letter-spacing:-.035em}
+button:disabled{cursor:default;opacity:.46}
 *{box-sizing:border-box}body,h1,h2,p{margin:0}body{min-height:100svh;display:grid;place-items:center}
 main{width:min(100vw,498px);padding:clamp(26px,6vh,60px) clamp(20px,6vw,36px)}
 header,.pair,.row,.action{display:flex;align-items:center;gap:14px}header,.pair{justify-content:space-between}
@@ -93,6 +101,50 @@ function line(label,value){
  const row=add(detail,'div','','pair line');add(row,'span',label);return add(row,'b',value)
 }
 function msg(s){add(detail,'p',s,'hint')}
+function demoPayment(){
+ msg('Деморежим. Выберите вариант оплаты. Деньги не спишутся.');
+ const modes=add(detail,'div','','choices modes');
+ const note=add(detail,'p','','hint');
+ const form=add(detail,'div','');
+ const summary=add(detail,'div','','pair line');
+ add(summary,'span','К оплате');
+ const total=add(summary,'b','—');total.id='total';total.setAttribute('aria-live','polite');
+ const next=add(detail,'button','Проверить сумму','action');
+ const status=add(detail,'p','','hint');status.id='demoStatus';status.setAttribute('role','status');
+ let typed='';
+ function show(i){
+  Array.from(modes.children).forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+  form.replaceChildren();status.textContent='';next.disabled=false;
+  const rub=v=>(v/100).toLocaleString('ru-RU',{minimumFractionDigits:v%100?2:0,maximumFractionDigits:2})+' ₽';
+  function item(s,k){const row=add(form,'div','','pair line');add(row,'span',s);add(row,'b',rub(k))}
+  if(i===0){
+   note.textContent='Кассир назвал сумму. Попробуйте ввести её здесь. При оплате по свободной ссылке сумму вводят в форме банка.';
+   add(form,'label','Сумма в рублях').htmlFor='amount';
+   const input=add(form,'input','');input.id='amount';input.inputMode='decimal';input.autocomplete='off';input.placeholder='Например, 480';input.value=typed;
+   input.oninput=()=>{
+    typed=input.value;
+    const parts=/^(\d{1,7})(?:[.,](\d{1,2}))?$/.exec(typed.trim());
+    const cents=parts?Number(parts[1])*100+Number((parts[2]||'').padEnd(2,'0')):0;
+    total.textContent=cents?rub(cents):'—';next.disabled=!cents;
+    status.textContent=!cents&&typed?'Введите положительную сумму. В демо доступно до семи цифр и двух знаков после запятой.':'';
+   };
+   input.oninput();input.onkeydown=e=>{if(e.key==='Enter'&&!next.disabled)next.click()};
+  }else if(i===1){
+   note.textContent='Продавец заранее указал цену одной услуги. Покупатель проверяет её перед оплатой.';
+   item('Завтрак на одного',65000);total.textContent=rub(65000)
+  }else{
+   note.textContent='Пример счёта № 42. Касса передаёт заказ и учитывает скидку. Для этого нужна интеграция с заведением.';
+   const items=[['Капучино × 2',2*29000],['Круассан',19000],['Скидка 10 %',-7700]];
+   items.forEach(([a,b])=>item(a,b));total.textContent=rub(items.reduce((s,x)=>s+x[1],0))
+  }
+  next.onclick=()=>{
+   status.textContent='Сумма в примере '+total.textContent+'. При реальной оплате проверьте получателя и итог в форме банка, выберите карту и подтвердите платёж. В демо данные никуда не отправлены.';
+   status.scrollIntoView({block:'nearest'})
+  };
+ }
+ ['Ввести сумму','По тарифу','Из кассы'].forEach((name,i)=>{const b=add(modes,'button',name);b.onclick=()=>show(i)});
+ show(0)
+}
 function openAction(k,d,demo){
  $('topic').textContent=actions[k][0];detail.replaceChildren();$('review').hidden=k!=='review';
  if(k==='review'){
@@ -102,9 +154,7 @@ function openAction(k,d,demo){
   msg('Проверьте получателя и сумму на сайте '+new URL(d[k]).hostname+' перед подтверждением.');
   link(detail,k==='pay'?'Перейти к оплате картой ↗':'Перейти к чаевым ↗',d[k])
  }else if(k==='pay'){
-  msg('Деморежим · пример заказа');
-  line('Капучино','290 ₽');line('Круассан','190 ₽');line('Итого','480 ₽');
-  msg('После подключения здесь появится переход на страницу банка. Сейчас оплатить нельзя, деньги не спишутся.')
+  demoPayment()
  }else if(k==='menu'){
   msg('Пример меню');line('Эспрессо','160 ₽');line('Капучино','290 ₽');line('Круассан','190 ₽');line('Сырники','420 ₽')
  }else if(k==='tips'){
